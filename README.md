@@ -31,6 +31,14 @@ Toda nota termina en *Ver también*. Para ver quién enlaza una nota, busca su n
 
 | Nota | Qué tiene |
 |---|---|
+| [mapa_codigo](02_Arquitectura/mapa_codigo.md) | Árbol comentado de `app/`, cada módulo con su carpeta, endpoints y pantallas, y las piezas compartidas |
+| [vision_general](02_Arquitectura/vision_general.md) | Las 7 apps, las 3 bases, el login global y cómo se llaman entre sí; la landing |
+| [stack](02_Arquitectura/stack.md) | Versiones reales de cada proyecto y por qué se eligieron cuando se sabe |
+| [datos](02_Arquitectura/datos.md) | Los 4 esquemas Prisma, el corazón contable y lo que la base hace cumplir y lo que no |
+| [integraciones](02_Arquitectura/integraciones.md) | DIAN, correo, push, extensión y licencias, respaldos, GitHub; variables y secretos compartidos |
+| [despliegue](02_Arquitectura/despliegue.md) | Servidor OCI, PM2, Cloudflared, el webhook que no compila Financiera y el build manual seguro |
+| [pruebas_y_ejecucion](02_Arquitectura/pruebas_y_ejecucion.md) | Comandos por proyecto, qué cubren las pruebas y el resultado de la última corrida |
+| [entorno_local](02_Arquitectura/entorno_local.md) | Este PC: versiones, identidad `esteban-2002` por carpeta, hooks, `.env` local y cómo se montan las bases |
 
 ## 03 Reglas — lo que se respeta al construir y al trabajar
 

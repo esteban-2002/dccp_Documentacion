@@ -17,7 +17,7 @@ revisado: 2026-12-17
 - [x] F1 Inventario (2026-12-17, veredictos y módulos aprobados por Alejandro)
 - [x] F2 Esqueleto (2026-12-17, aprobado por Alejandro: [esqueleto](esqueleto.md))
 - [x] F3 Routers (2026-12-17): `AGENTS.md`, `CLAUDE.md`, índice, `documentacion`, tres protocolos y sus comandos, plantillas, `Aprendizaje/` (README, ruta, plantillas), `.gitignore`, `.gitattributes`, `.obsidian/app.json`. Fuera del repo: `dccp/CLAUDE.md` y el enlace `dccp/.claude/commands`. Falta confirmar que los comandos aparecen en el menú `/` de Claude Code
-- [ ] F4 Arquitectura
+- [x] F4 Arquitectura (2026-12-17): las 8 notas de `02_Arquitectura/`. Falta correr `accounting.test.ts` y la app, que esperan las bases locales (las crea Alejandro con la contraseña de `postgres`; ver `entorno_local.md`)
 - [ ] F5 Módulos: comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
 - [ ] F6 Contexto, reglas, decisiones y estado
 - F7 README de código: **no aplica** (ver *Adaptaciones*)
@@ -200,7 +200,19 @@ Veredicto contra el código al commit `415e787`. Ningún documento trae secretos
 ### Errores vistos en el código (van a `pendientes`, no se arreglan)
 
 - `Comunicaciones/server.js`: entre las líneas ≈300 y ≈1230 queda código del login y la administración viejos, que llama 30 veces a `readDB()`, una función que ya no está definida. Las rutas que lo usan no se ejecutan: las de login y `/api/admin` quedan detrás del 410 de la línea 236, y `/api/me`, `/api/logout`, `/api/extension/authorize` y `/api/internal/extension/entitlement` están repetidas (la primera definición, en las líneas 240–271, es la que responde). `[sin verificar]` en ejecución.
-- Hay una pantalla `/journal-entries/new_v1` que parece una versión vieja.
+- ~~Hay una pantalla `/journal-entries/new_v1` que parece una versión vieja.~~ Corregido en F4: es la vigente; `/journal-entries/new` redirige a ella.
+
+### Hallazgos de F4 (corrida del 2026-12-17; van a `pendientes` en F6)
+
+- `plan-permissions.test.ts`: 3 pruebas desactualizadas desde que Corporate entró a todos los planes (2026-10-30): esperan un permiso menos.
+- `accounting.test.ts` borra datos de la base a la que apunte (todas las empresas salvo dos NIT), exige un rol administrador (`SET session_replication_role`) y usa `/api/v1/auth`, que `buildApp()` sin `identityOnly` ya no monta: `[sin verificar]` que pase.
+- El build de la API (`mkdir -p`, `cp -R`) no corre con el shell por defecto de Windows.
+- `next build` y `next dev` reescriben `apps/web/next-env.d.ts`, que está versionado (el commit apunta a `.next-dev/`).
+- Comunicaciones: `npm run dev` usa `nodemon`, que no está en sus dependencias.
+- `.env.example` no trae `CONTAWEB_INTERNAL_URL`, `SMTP_*` ni `PUSH_VAPID_*`, y llama `FINANCIERA_APP_PASSWORD` e `IDENTITY_APP_PASSWORD` a lo que `create-postgres-dbs.sh` pide como `DCCP_FINANCIERA_APP_PASSWORD` y `DCCP_IDENTITY_APP_PASSWORD`.
+- El README de Financiera dice Next.js 14; el código usa 15.5.
+- La base no hace cumplir ninguna regla contable (una sola restricción `CHECK` en todo el proyecto): todo depende del código de la API.
+- `pnpm lint`: 21 avisos, 0 errores.
 
 ## Preguntas
 
