@@ -14,9 +14,9 @@ revisado: 2026-12-17
 ## Estado de la ejecución
 
 - [x] F0 Ficha (2026-12-17)
-- [ ] F1 Inventario: en la Parada 1 desde 2026-12-17, esperando que Alejandro revise veredictos y módulos
-- [ ] F2 Esqueleto · - [ ] F3 Routers · - [ ] F4 Arquitectura
-- [ ] F5 Módulos: se listan al cerrar F1
+- [x] F1 Inventario (2026-12-17, veredictos y módulos aprobados por Alejandro)
+- [ ] F2 Esqueleto: propuesto en [esqueleto](esqueleto.md), en la Parada 2 desde 2026-12-17 · - [ ] F3 Routers · - [ ] F4 Arquitectura
+- [ ] F5 Módulos (lista definitiva al aprobar F2): comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
 - [ ] F6 Contexto, reglas, decisiones y estado
 - F7 README de código: **no aplica** (ver *Adaptaciones*)
 - [ ] F8 Archivo: **adaptada**, no se mueve nada de `app/`; solo se escribe `equivalencias.md`
