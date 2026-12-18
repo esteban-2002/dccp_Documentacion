@@ -18,7 +18,7 @@ revisado: 2026-12-17
 - [x] F2 Esqueleto (2026-12-17, aprobado por Alejandro: [esqueleto](esqueleto.md))
 - [x] F3 Routers (2026-12-17): `AGENTS.md`, `CLAUDE.md`, índice, `documentacion`, tres protocolos y sus comandos, plantillas, `Aprendizaje/` (README, ruta, plantillas), `.gitignore`, `.gitattributes`, `.obsidian/app.json`. Fuera del repo: `dccp/CLAUDE.md` y el enlace `dccp/.claude/commands`. Falta confirmar que los comandos aparecen en el menú `/` de Claude Code
 - [x] F4 Arquitectura (2026-12-17): las 8 notas de `02_Arquitectura/`. Falta correr `accounting.test.ts` y la app, que esperan las bases locales (las crea Alejandro con la contraseña de `postgres`; ver `entorno_local.md`)
-- [ ] F5 Módulos (en la Parada 3 desde 2026-12-17, calibrando con `comprobantes`): [x] comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
+- [x] F5 Módulos (2026-12-17; estilo aprobado por Alejandro en la Parada 3): [x] comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
 - [ ] F6 Contexto, reglas, decisiones y estado
 - F7 README de código: **no aplica** (ver *Adaptaciones*)
 - [ ] F8 Archivo: **adaptada**, no se mueve nada de `app/`; solo se escribe `equivalencias.md`
@@ -220,6 +220,23 @@ Veredicto contra el código al commit `415e787`. Ningún documento trae secretos
 - **P-01** numeración: `VoucherSequence` se reinicia cada año y `JournalEntry` es único por empresa, tipo y número sin año; el primer comprobante de cada tipo en 2027 chocaría con el de 2026 (7 lugares del código). `[sin verificar]` corriendo.
 - **P-02** auditoría fuera de la transacción; si falla, solo se escribe en consola (`lib/audit.ts:46`).
 - **P-03** ninguna prueba cubre editar o borrar un asentado ni el cambio de año.
+
+Encontrados en F5 (las notas los describen sin número; F6 los numera así):
+
+- **A-09** periodos: solo `OWNER` y `ADMIN` reabren, pero las empresas nuevas usan `CLIENT_ADMIN` (`periodos`).
+- **P-04** editar una cuenta no revisa si tiene movimientos (`plan_de_cuentas`).
+- **P-05** el DV enviado no se compara con el calculado (`terceros`).
+- **P-06** tabla de retenciones y UVT de 2026 fijas en el código (`conceptos_y_retenciones`).
+- **P-07** anular una factura no revisa periodo cerrado ni pagos aplicados (`facturacion_y_cartera`).
+- **P-08** `/operations/third-parties/:id/statement` sin permiso propio (`facturacion_y_cartera`).
+- **P-09** la carga masiva deja cargar comprobantes con solo `assets.write` (`carga_masiva`).
+- **P-10** la nómina nueva no contabiliza (nadie procesa el Outbox) ni calcula aportes de ley (`nomina`).
+- **P-11** el calendario de Corporate guarda en `localStorage` (`corporate`).
+- **P-12** subidas de Comunicaciones sin límite de tamaño (`herramientas_dian`).
+- **P-13** LICENSE_API guarda tokens en memoria (`descargador_facturas`).
+- **P-14** dos carteras por edades con fuentes distintas (`tesoreria`, `facturacion_y_cartera`).
+- **P-15** permisos `concepts.*` en el catálogo sin uso en ninguna ruta (`conceptos_y_retenciones`, `planes_y_suscripciones`).
+- **P-16** `/companies/:id/members` y `/subscription` de Financiera solo los usan las pruebas (`empresas_y_usuarios`; ligado a A-02).
 
 ## Preguntas
 

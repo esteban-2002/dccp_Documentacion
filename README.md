@@ -55,7 +55,30 @@ Toda nota termina en *Ver también*. Para ver quién enlaza una nota, busca su n
 
 | Nota | Código | Estado | Qué tiene |
 |---|---|---|---|
+| **Contabilidad** | | | |
 | [comprobantes](05_Modulos/comprobantes.md) | `modules/journal-entries/` | Construido; A-01 y P-01 abiertos | Crear, asentar, editar, anular y borrar asientos; partida doble, periodo, cuentas, consecutivo |
+| [plan_de_cuentas](05_Modulos/plan_de_cuentas.md) | `modules/accounts/` | Construido | El PUC de 3.141 cuentas, niveles, naturaleza, cuentas auxiliares |
+| [terceros](05_Modulos/terceros.md) | `modules/third-parties/` | Construido | Clientes, proveedores y empleados; DV del NIT |
+| [conceptos_y_retenciones](05_Modulos/conceptos_y_retenciones.md) | `modules/concepts/` | Construido; valores 2026 fijos | Asiento calculado con IVA y retenciones; tabla de retenciones y UVT |
+| [periodos](05_Modulos/periodos.md) | `modules/periods/` | Construido; A-09 abierta | Meses contables, cierre sin borradores, quién reabre |
+| [reportes](05_Modulos/reportes.md) | `modules/reports/` | Construido | Balance de prueba, estados financieros, libros, tablero, exportaciones |
+| [tesoreria](05_Modulos/tesoreria.md) | `modules/treasury/` | Construido | Estado de cuenta, vencimientos y cartera por edades desde la contabilidad |
+| [carga_masiva](05_Modulos/carga_masiva.md) | `modules/masivos/` | Construido | Comprobantes y activos desde CSV, todo o nada |
+| **Operaciones** (`modules/operations/`) | | | |
+| [facturacion_y_cartera](05_Modulos/facturacion_y_cartera.md) | `operations.routes.ts` | Construido; DIAN sin transmisión | Facturas, pagos, acuerdos, cartera, documentos electrónicos |
+| [bancos](05_Modulos/bancos.md) | `operations.routes.ts` | Construido | Cuentas bancarias, extractos, cruce automático, conciliación |
+| [inventarios](05_Modulos/inventarios.md) | `operations.routes.ts` | Construido | Productos, bodegas, costo promedio, traslados, conteos |
+| [activos_fijos](05_Modulos/activos_fijos.md) | `operations.routes.ts`, `fixed-assets.ts` | Construido | Alta, depreciación con tasas fiscales, deterioro, baja |
+| [presupuestos](05_Modulos/presupuestos.md) | `operations.routes.ts` | Construido | Presupuestos, ejecución y centros de costo |
+| [impuestos](05_Modulos/impuestos.md) | `operations.routes.ts` | Construido; exógena preliminar | Periodos tributarios, pagos, resumen de IVA, exógena |
+| [nomina](05_Modulos/nomina.md) | `modules/payroll/` y `operations` | Dos versiones (A-04); sin asiento en la nueva | Empleados, novedades, liquidación, Outbox |
+| **Plataforma** | | | |
+| [empresas_y_usuarios](05_Modulos/empresas_y_usuarios.md) | `modules/auth/`, `identity/`, `companies/` | Construido | Registro, login y 2FA, miembros, roles, permisos efectivos |
+| [planes_y_suscripciones](05_Modulos/planes_y_suscripciones.md) | `modules/superadmin/`, `packages/shared` | Construido | Planes, permisos por plan, cupos, superadministrador |
+| **Comunicaciones** | | | |
+| [herramientas_dian](05_Modulos/herramientas_dian.md) | `Comunicaciones/server.js` | Construido | Reporte DIAN, ZIP, causación XML, World Office |
+| [descargador_facturas](05_Modulos/descargador_facturas.md) | `DescargadorFacturas/`, `LICENSE_API/` | Construido | Extensión de Chrome, host nativo y licencias |
+| [corporate](05_Modulos/corporate.md) | `Comunicaciones/server/corporate-chat.js` | Chat construido; calendario solo local | Chat por espacios, adjuntos, push; calendario |
 
 ## 06 Decisiones — abiertas y tomadas
 
