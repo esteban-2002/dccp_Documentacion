@@ -14,7 +14,8 @@ revisado: 2026-12-17
 ## Estado de la ejecución
 
 - [x] F0 Ficha (2026-12-17)
-- [ ] F1 Inventario · - [ ] F2 Esqueleto · - [ ] F3 Routers · - [ ] F4 Arquitectura
+- [ ] F1 Inventario: en la Parada 1 desde 2026-12-17, esperando que Alejandro revise veredictos y módulos
+- [ ] F2 Esqueleto · - [ ] F3 Routers · - [ ] F4 Arquitectura
 - [ ] F5 Módulos: se listan al cerrar F1
 - [ ] F6 Contexto, reglas, decisiones y estado
 - F7 README de código: **no aplica** (ver *Adaptaciones*)
@@ -107,39 +108,107 @@ app/
 
 - **Pruebas:** 6 archivos Vitest en `Financiera/apps/api/tests/`. No hay pruebas en Comunicaciones, LICENSE_API ni la landing.
 - **Linter:** solo `.eslintrc.json` en `Financiera/apps/web/`.
-- **Carpetas de `apps/api/src/modules`:** accounts, audit, auth, companies, concepts, identity, internal, journal-entries, masivos, notifications, operations, payroll, periods, realtime, reports, superadmin, third-parties, treasury. En F1 se separan los módulos de negocio de la infraestructura.
+- **Rutas:** cada carpeta de `apps/api/src/modules` es casi siempre **un solo archivo `*.routes.ts`** que contiene rutas, validación y lógica (no hay capas de servicio). `app.ts` las monta bajo `/api/v1/<módulo>` (líneas 133–158). `operations.routes.ts` concentra 70 endpoints de seis áreas distintas.
 
-## Documentos (el veredicto se pone en F1)
+### Módulos candidatos (se agrupan en F2)
 
-| Ruta (en `app/`) | Fecha | Líneas | Tema | Veredicto | Evidencia | Destino |
-|---|---|---|---|---|---|---|
-| `README.md` | 2026-10-06 | 104 | Landing, PM2, build de producción, correo | | | |
-| `INSTALACION_LINUX_OCI.md` | 2026-09-10 | 210 | Preparar el servidor | | | |
-| `DCCPWebHookGit/README.md` | 2026-09-10 | 117 | Webhook de despliegue | | | |
-| `docs/API-PROVEEDOR-TECNOLOGICO.md` | 2026-09-10 | 50 | API para proveedor tecnológico | | | |
-| `docs/GESTION_PERMISOS_PLANES_SUPERADMIN.md` | 2026-10-30 | 355 | Permisos, planes, superadmin | | | |
-| `docs/PROPUESTA-UNIFICACION-DB-AUTENTICACION.md` | 2026-09-21 | 282 | Propuesta: unificar bases y autenticación | | | |
-| `docs/REVISION_PERMISOS_PLANES_SUPERADMIN.md` | 2026-10-30 | 173 | Revisión de permisos y planes | | | |
-| `docs/SETUP-POSTGRES-OCI.md` | 2026-09-21 | 299 | Instalar las tres bases en OCI | | | |
-| `outputs/plantilla-carga-contable/GUIA_CARGA_CONTABLE_PLANO.md` | 2026-09-16 | 100 | Plantilla de carga contable | | | |
-| `Nuevos_Proyectos/Financiera/README.md` | 2026-11-06 | 205 | Visión general de Financiera | | Trae credenciales demo | |
-| `Nuevos_Proyectos/Financiera/docs/accounting-rules.md` | 2026-08-26 | 76 | Reglas contables | | | |
-| `Nuevos_Proyectos/Financiera/docs/api.md` | 2026-08-28 | 135 | API | | | |
-| `Nuevos_Proyectos/Financiera/docs/architecture.md` | 2026-09-16 | 73 | Arquitectura | | | |
-| `Nuevos_Proyectos/Financiera/docs/database.md` | 2026-12-04 | 101 | Base de datos | | | |
-| `Nuevos_Proyectos/Financiera/docs/payroll-architecture.md` | 2026-09-16 | 88 | Nómina | | | |
-| `Nuevos_Proyectos/Financiera/docs/roadmap.md` | 2026-08-26 | 55 | Hoja de ruta | | | |
-| `Nuevos_Proyectos/Comunicaciones/README.md` | 2026-12-04 | 200 | Visión general de Comunicaciones | | | |
-| `Nuevos_Proyectos/Comunicaciones/DEPLOY_LINUX.md` | 2026-11-11 | 258 | Despliegue de Comunicaciones | | | |
-| `Nuevos_Proyectos/Comunicaciones/DescargadorFacturas/NativeHost/README.txt` | 2026-11-11 | 23 | Host nativo de la extensión | | | |
+Un módulo es una capacidad que un usuario nombraría. Son 23 candidatos: el plan pide entre 5 y 20, así que en F2 se propone cómo agruparlos.
+
+| # | Candidato | API (`Financiera/apps/api/src/modules/` salvo que diga otra cosa) | Pantallas o UI | Endpoints |
+|---|---|---|---|---|
+| 1 | Plan de cuentas (PUC) | `accounts/`, `lib/puc-seeder.ts`, PUC en `packages/shared` | `/accounts`, `AccountCombobox.tsx` | 6 |
+| 2 | Comprobantes | `journal-entries/` | `/journal-entries/*`, `components/journal-entries/` | 8 |
+| 3 | Terceros | `third-parties/` | `/third-parties`, `ColombiaLocationFields.tsx` | 4 |
+| 4 | Conceptos contables (retenciones) | `concepts/` | `/concepts` | 6 |
+| 5 | Periodos | `periods/`, `lib/periods.ts` | `/periods` | 4 |
+| 6 | Reportes | `reports/` (`reports.routes.ts` 2292 líneas con `reports.pdf.ts`) | `/reports`, `/dashboard` | 20 |
+| 7 | Tesorería | `treasury/` | `/treasury` | 9 |
+| 8 | Carga masiva | `masivos/` + `outputs/plantilla-carga-contable/` | `/masivos`, `/masivos/importar` | 3 |
+| 9 | Auditoría | `audit/`, `lib/audit.ts` | `/audit` | 1 |
+| 10 | Facturación y cartera | `operations/` (facturas, pagos, acuerdos, cartera, documentos electrónicos, proveedor tecnológico, centros de costo) | `/operations`, `SalesInvoiceForm.tsx` | 24 |
+| 11 | Bancos y conciliación | `operations/` (cuentas, movimientos, conciliación) | pestaña `banking` | 7 |
+| 12 | Inventario | `operations/` (productos, bodegas, movimientos, traslados, conteos) | pestaña `inventory` | 11 |
+| 13 | Activos fijos | `operations/` + `fixed-assets.ts` | pestaña `assets` | 11 |
+| 14 | Presupuestos | `operations/` | pestaña `budgets` | 3 |
+| 15 | Impuestos | `operations/` (periodos tributarios, resumen, exógena) | pestaña `taxes` | 6 |
+| 16 | Nómina | `payroll/` (27) **y** parte de `operations/` (empleados, periodos, liquidaciones) | pestaña `payroll` | 33 |
+| 17 | Empresas, usuarios y suscripciones | `companies/`, `identity/`, `auth/` (registro, invitaciones) | `/company/settings`, `/users`, `/subscription`, `/register`, `/accept-invitation` | ≈30 |
+| 18 | Superadmin y planes | `superadmin/`, catálogo en `packages/shared/src/constants` | `/superadmin`, `/superadmin/plans`, `/superadmin/audit` | 17 |
+| 19 | Notificaciones push | `notifications/` | `NotificationPreferences.tsx` | 6 |
+| 20 | Herramientas contables DIAN | `Comunicaciones/server.js` (`/api/tools/*`, `/api/causacion/*`) | `Comunicaciones/public/` | 6 |
+| 21 | Descargador de facturas | `Comunicaciones/DescargadorFacturas/` (extensión + host en Go), `LICENSE_API/`, `/api/extension/*` | extensión de Chrome | 4 |
+| 22 | Corporate (chat y calendario) | `Comunicaciones/server/corporate-chat.js` | `/corporate`, `/corporate/calendar` | — |
+| 23 | Landing | `server/`, `public/`, `prisma/` (raíz) | `dccpsas.co` | 2 |
+
+Pantallas sin ubicar todavía: `/accounting`, `/billing`, `/portal`, `/profile`, `/journal-entries/new_v1` y la raíz `app/page.tsx`.
+
+### Piezas compartidas (no son módulos)
+
+- **Autenticación y permisos:** `middlewares/auth.middleware.ts` (JWT por `Authorization: Bearer` o cookie `token`), `rbac.middleware.ts` (`requirePermission`), `tenant.middleware.ts` (`requireTenant`, empresa activa por `x-company-id`).
+- **Errores:** `plugins/error-handler.plugin.ts` y `AppError`.
+- **Tiempo real:** `realtime/` en Financiera y `server/realtime.js` en Comunicaciones (SSE).
+- **Entre servicios:** `internal/` (aprovisionamiento y sincronización con Identity, protegido por `IDENTITY_SERVICE_SECRET`).
+- **Librerías:** `lib/` (Prisma de cada base, correo, TOTP, contraseñas, respaldos con `pg_dump`, sincronización financiera).
+- **Despliegue:** `ecosystem.config.cjs`, `scripts/`, `DCCPWebHookGit/`.
+
+## Documentos
+
+Veredicto contra el código al commit `415e787`. Ningún documento trae secretos reales; dos traen datos que no se copian (marcados con ⚠).
+
+| Ruta (en `app/`) | Fecha | Tema | Veredicto | Evidencia | Destino |
+|---|---|---|---|---|---|
+| `README.md` | 2026-10-06 | Landing, PM2, build de producción | Parcial | Sí: `/health` y `/api/contact` (`server/app.js:185,195`), `scripts/build-production.sh`. No: dice que PM2 levanta dos apps; son siete | `despliegue`, `pruebas_y_ejecucion`, módulo Landing |
+| `INSTALACION_LINUX_OCI.md` | 2026-09-10 | Preparar el servidor Ubuntu | Parcial | Sí: Node 20, PM2. No: crea `dccp_user`/`dccp_db` (hoy son tres bases con roles); dice que `db:init` crea la tabla, pero `scripts/init-db.js` solo verifica la conexión. ⚠ trae el correo personal de Juan en un ejemplo | `despliegue` |
+| `DCCPWebHookGit/README.md` | 2026-09-10 | Webhook de despliegue | Parcial | Sí: puerto 9001 (`webhook.js:16`), `git reset --hard`, `npm install`, `npm run check`. No dice que `deploy.sh` también hace `git clean -fd` ni que **no compila Financiera** | `despliegue` |
+| `docs/API-PROVEEDOR-TECNOLOGICO.md` | 2026-09-10 | Contrato con el proveedor de facturación electrónica | Vigente | Los 7 endpoints existen en `operations.routes.ts`; `PendingTechnologyProviderAdapter` en `technology-provider.ts:55` | Módulo Facturación, `integraciones` |
+| `docs/GESTION_PERMISOS_PLANES_SUPERADMIN.md` | 2026-10-30 | Propuesta de permisos por plan | Histórico | La corrige y reemplaza `REVISION_...`; usa códigos de plan viejos (`PLAN_EMPRENDEDOR`); hoy son `01`–`03` (`packages/shared/src/constants/index.ts:204`). Su fuente es un PDF comercial que no está en el repositorio | `tomadas`; la matriz plan ↔ módulos, a `01_Contexto` con `[sin verificar]` |
+| `docs/PROPUESTA-UNIFICACION-DB-AUTENTICACION.md` | 2026-09-21 | Por qué tres bases y un login global | Histórico | Implementada casi entera: tablas de `dccp_identity` existen (`prisma/identity/schema.prisma`), Comunicaciones responde 410 a su login viejo (`server.js:236`). Lo que no se hizo: ver contradicción 2 | `vision_general`, `tomadas` |
+| `docs/REVISION_PERMISOS_PLANES_SUPERADMIN.md` | 2026-10-30 | Registro de la implementación de permisos por plan | Vigente | `permissionPolicyVersion` (`identity/schema.prisma:106`), migraciones `0007`–`0009` de Identity, códigos `01`–`03`. Desactualizado en un punto: dice que el chat usa datos de demostración en memoria | Módulo Superadmin y planes, `tomadas` |
+| `docs/SETUP-POSTGRES-OCI.md` | 2026-09-21 | Crear las tres bases, roles y migraciones | Vigente | `scripts/create-postgres-dbs.sh`, `db:migrate:all`, `prisma:seed:identity`, `pnpm@9.15.4` existen. El paso 7 tiene un párrafo metido en medio de la lista | `despliegue`, `entorno_local` |
+| `outputs/plantilla-carga-contable/GUIA_CARGA_CONTABLE_PLANO.md` | 2026-09-16 | Formato del CSV de carga masiva | Vigente | La plantilla CSV existe a su lado; `masivos.routes.ts` procesa `registro_tipo` y `ACTIVO_FIJO`; endpoints `import/template`, `preview`, `commit` | Módulo Carga masiva |
+| `Nuevos_Proyectos/Financiera/README.md` | 2026-11-06 | Visión general de Financiera | Parcial | Sí: stack, puertos, comandos `pnpm`. No: la estructura dice `prisma/schema.prisma` (hoy hay dos esquemas) y lista 8 módulos (hay 18). ⚠ trae credenciales demo de la semilla | `stack`, `vision_general`, `pruebas_y_ejecucion` |
+| `Nuevos_Proyectos/Financiera/docs/accounting-rules.md` | 2026-08-26 | Reglas contables | Parcial | Sí: clases del PUC (`enum AccountType`), reapertura solo OWNER/ADMIN (`periods.routes.ts:163`), partida doble (pruebas). No: contradicción 1 | Módulos Comprobantes, Plan de cuentas, Periodos; aprendizaje |
+| `Nuevos_Proyectos/Financiera/docs/api.md` | 2026-08-28 | Endpoints | Parcial | Sí: cuentas, terceros, comprobantes, periodos. No: `POST /companies` no existe; no menciona la cookie `token`; documenta unos 25 de los ≈230 endpoints de la API | Tablas de endpoints de cada módulo |
+| `Nuevos_Proyectos/Financiera/docs/architecture.md` | 2026-09-16 | Multiempresa, roles, consecutivos | Parcial | Sí: `requireTenant` con `x-company-id` (`tenant.middleware.ts:20`), `VoucherSequence` por empresa, tipo y año. No: lista 5 roles (el `enum Role` tiene 8) y 10 permisos (hay 34) | `aislamiento`, `invariantes` |
+| `Nuevos_Proyectos/Financiera/docs/database.md` | 2026-12-04 | Tablas contables | Parcial | Sí: campos de las tablas que describe. Solo cubre 11 de los 49 modelos | `datos` |
+| `Nuevos_Proyectos/Financiera/docs/payroll-architecture.md` | 2026-09-16 | Decisión de arquitectura de nómina | Vigente | Migración `0025_payroll_hrms_foundation`, modelo `OutboxEvent`, 27 endpoints en `/payroll` | Módulo Nómina, `tomadas` |
+| `Nuevos_Proyectos/Financiera/docs/roadmap.md` | 2026-08-26 | Hoja de ruta | Obsoleto | Marca como pendientes fases que el código ya tiene: facturas, cartera, conciliación, inventario, nómina, activos (`operations.routes.ts`) | Lo que sigue pendiente (transmisión real a la DIAN), a `pendientes` |
+| `Nuevos_Proyectos/Comunicaciones/README.md` | 2026-12-04 | Visión general de Comunicaciones | Vigente | Las 7 herramientas existen como endpoints; login local retirado con 410; tablas `Corporate*` en su esquema | Módulos Herramientas DIAN, Descargador, Corporate |
+| `Nuevos_Proyectos/Comunicaciones/DEPLOY_LINUX.md` | 2026-11-11 | Despliegue de Comunicaciones | Parcial | Sí: puertos 3001/3002, secretos de licencia, tabla de endpoints. No: dice «4 apps» (son 7); secciones 7 y 8 repetidas | `despliegue` |
+| `Nuevos_Proyectos/Comunicaciones/DescargadorFacturas/NativeHost/README.txt` | 2026-11-11 | Instalar el host nativo | Parcial | Sí: `Install.cmd`, `Uninstall.cmd`. No: dice extensión 1.3.0; `manifest.json` dice 1.3.1 | Módulo Descargador |
+
+**Resumen:** 6 vigentes, 10 parciales, 1 obsoleto, 2 históricos. Ninguno se mueve (adaptación de F8).
 
 ## Contradicciones
 
-<!-- Se llena en F1c. -->
+| # | El documento dice | El código dice | Dónde | Propuesta | Quedó |
+|---|---|---|---|---|---|
+| 1 | Un comprobante asentado (`POSTED`) es inmutable: no se edita ni se elimina; si hay error, se anula (`accounting-rules.md` §3). La propuesta de permisos describe `journal_entries.edit` como «editar comprobantes en borrador» | `PUT /journal-entries/:id` solo rechaza los anulados, y `DELETE` borra comprobantes en cualquier estado si el periodo está abierto. Las pruebas solo editan y borran borradores: nada prueba qué pasa con uno asentado | `journal-entries.routes.ts:593` y `:815-850`; `tests/accounting.test.ts:582-680` | No se sabe: es una regla de negocio. Va a `abiertas` | |
+| 2 | Después del corte, ninguna base de dominio guarda contraseñas (`PROPUESTA-...` §8) | `financiera.users` conserva `passwordHash` y la API lo usa en 7 archivos | `prisma/financiera/schema.prisma:347` | No se sabe. Va a `abiertas` | |
+| 3 | El webhook actualiza la app con cada push a `main` | `deploy.sh` instala dependencias de la raíz y de Comunicaciones y reinicia todo, pero no compila Financiera ni aplica migraciones; PM2 corre `financiera-api` desde `dist/` | `DCCPWebHookGit/deploy.sh:62-100`, `ecosystem.config.cjs` | Falta en el código o es así a propósito (el README raíz pide `build-production.sh`). Va a `abiertas` | |
+| 4 | Nómina vive en `/api/v1/payroll` (`payroll-architecture.md`) | También hay empleados, periodos y liquidaciones de nómina en `/api/v1/operations` | `operations.routes.ts`, `payroll.routes.ts` | No se sabe cuál es la vigente. Va a `abiertas` | |
+| 5 | Credenciales demo `admin@contacloud.co` (README de Financiera) frente a «no existen credenciales demo» (`SETUP-POSTGRES-OCI.md`) | La semilla crea ese usuario solo en la base `financiera`; el login vive en `dccp_identity` | `prisma/seed.ts:12` | `[sin verificar]` hasta correr el proyecto en F4 | |
+| 6 | Cinco roles (`architecture.md`, `roadmap.md`) | El `enum Role` tiene ocho: suma `GLOBAL_ADMIN`, `CLIENT_ADMIN`, `CLIENT_USER` | `prisma/financiera/schema.prisma:14` | Documento viejo | |
+| 7 | `POST /companies` crea empresas (`api.md`) | No existe; las empresas nacen en el registro o desde Superadmin | `companies.routes.ts` | Documento viejo | |
+| 8 | Base `dccp_db` con `dccp_user`, y `db:init` crea la tabla (`INSTALACION_LINUX_OCI.md`) | Tres bases con roles por servicio; `init-db.js` solo verifica | `scripts/create-postgres-dbs.sh`, `scripts/init-db.js` | Documento viejo | |
+| 9 | Cuatro apps en PM2 (`DEPLOY_LINUX.md`) | Siete | `ecosystem.config.cjs` | Documento viejo | |
+| 10 | Fases 2 a 6 pendientes (`roadmap.md`) | Implementadas en buena parte | `operations.routes.ts`, `payroll/` | Documento viejo | |
+| 11 | Chat con datos de demostración y calendario «próximo sprint» (`REVISION_...` §9) | Chat persistente en tablas `Corporate*`; el calendario se integró el 2026-12-03 (`8adf424`) | `Comunicaciones/prisma/schema.prisma` | Documento viejo | |
+
+### Errores vistos en el código (van a `pendientes`, no se arreglan)
+
+- `Comunicaciones/server.js`: entre las líneas ≈300 y ≈1230 queda código del login y la administración viejos, que llama 30 veces a `readDB()`, una función que ya no está definida. Las rutas que lo usan no se ejecutan: las de login y `/api/admin` quedan detrás del 410 de la línea 236, y `/api/me`, `/api/logout`, `/api/extension/authorize` y `/api/internal/extension/entitlement` están repetidas (la primera definición, en las líneas 240–271, es la que responde). `[sin verificar]` en ejecución.
+- Hay una pantalla `/journal-entries/new_v1` que parece una versión vieja.
 
 ## Preguntas
 
-De la ficha:
+Casi todas se le pueden hacer a Sergio:
 
-- Quién decide qué entre Juan, Sergio y Alejandro.
-- El cuarto protocolo que Alejandro quiere (lo dirá después).
+1. ¿Un comprobante asentado se puede editar o borrar, o solo anular? (contradicción 1)
+2. ¿`financiera.users.passwordHash` es un resto de antes del corte? (contradicción 2)
+3. ¿Cómo se despliega Financiera hoy: webhook o `build-production.sh` a mano? (contradicción 3)
+4. ¿Cuál es la nómina vigente: `/payroll` u `/operations`? (contradicción 4)
+5. ¿Existe comercialmente el Plan Básico? Hoy hay tres planes (`01`, `02`, `03`) y ninguno es Básico.
+6. El PDF comercial «FUNCIONES SEGUN PAQUETES» define planes y módulos. ¿Lo puede compartir Sergio?
+7. Quién decide qué entre Juan, Sergio y Alejandro (de la ficha).
+8. El cuarto protocolo que Alejandro quiere (lo dirá después).
