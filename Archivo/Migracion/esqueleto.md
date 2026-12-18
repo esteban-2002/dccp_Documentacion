@@ -8,7 +8,7 @@ revisado: 2026-12-17
 
 # Esqueleto de la documentación (F2)
 
-Estado: **propuesto, pendiente de la aprobación de Alejandro (Parada 2)**. Nada de esto está escrito todavía.
+Estado: **aprobado por Alejandro el 2026-12-17 (Parada 2)**. Lo que ya está escrito se marca en `inventario.md`.
 
 ## 1. Árbol
 

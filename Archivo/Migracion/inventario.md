@@ -15,8 +15,10 @@ revisado: 2026-12-17
 
 - [x] F0 Ficha (2026-12-17)
 - [x] F1 Inventario (2026-12-17, veredictos y módulos aprobados por Alejandro)
-- [ ] F2 Esqueleto: propuesto en [esqueleto](esqueleto.md), en la Parada 2 desde 2026-12-17 · - [ ] F3 Routers · - [ ] F4 Arquitectura
-- [ ] F5 Módulos (lista definitiva al aprobar F2): comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
+- [x] F2 Esqueleto (2026-12-17, aprobado por Alejandro: [esqueleto](esqueleto.md))
+- [x] F3 Routers (2026-12-17): `AGENTS.md`, `CLAUDE.md`, índice, `documentacion`, tres protocolos y sus comandos, plantillas, `Aprendizaje/` (README, ruta, plantillas), `.gitignore`, `.gitattributes`, `.obsidian/app.json`. Fuera del repo: `dccp/CLAUDE.md` y el enlace `dccp/.claude/commands`. Falta confirmar que los comandos aparecen en el menú `/` de Claude Code
+- [ ] F4 Arquitectura
+- [ ] F5 Módulos: comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
 - [ ] F6 Contexto, reglas, decisiones y estado
 - F7 README de código: **no aplica** (ver *Adaptaciones*)
 - [ ] F8 Archivo: **adaptada**, no se mueve nada de `app/`; solo se escribe `equivalencias.md`

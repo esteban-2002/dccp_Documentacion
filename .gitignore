@@ -1,0 +1,11 @@
+# Obsidian: se versiona solo la configuración de enlaces
+.obsidian/*
+!.obsidian/app.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración local de Claude Code (los comandos sí se versionan)
+.claude/settings.local.json
