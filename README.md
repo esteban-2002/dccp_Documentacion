@@ -55,6 +55,7 @@ Toda nota termina en *Ver también*. Para ver quién enlaza una nota, busca su n
 
 | Nota | Código | Estado | Qué tiene |
 |---|---|---|---|
+| [comprobantes](05_Modulos/comprobantes.md) | `modules/journal-entries/` | Construido; A-01 y P-01 abiertos | Crear, asentar, editar, anular y borrar asientos; partida doble, periodo, cuentas, consecutivo |
 
 ## 06 Decisiones — abiertas y tomadas
 

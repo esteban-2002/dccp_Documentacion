@@ -18,7 +18,7 @@ revisado: 2026-12-17
 - [x] F2 Esqueleto (2026-12-17, aprobado por Alejandro: [esqueleto](esqueleto.md))
 - [x] F3 Routers (2026-12-17): `AGENTS.md`, `CLAUDE.md`, índice, `documentacion`, tres protocolos y sus comandos, plantillas, `Aprendizaje/` (README, ruta, plantillas), `.gitignore`, `.gitattributes`, `.obsidian/app.json`. Fuera del repo: `dccp/CLAUDE.md` y el enlace `dccp/.claude/commands`. Falta confirmar que los comandos aparecen en el menú `/` de Claude Code
 - [x] F4 Arquitectura (2026-12-17): las 8 notas de `02_Arquitectura/`. Falta correr `accounting.test.ts` y la app, que esperan las bases locales (las crea Alejandro con la contraseña de `postgres`; ver `entorno_local.md`)
-- [ ] F5 Módulos: comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
+- [ ] F5 Módulos (en la Parada 3 desde 2026-12-17, calibrando con `comprobantes`): [x] comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
 - [ ] F6 Contexto, reglas, decisiones y estado
 - F7 README de código: **no aplica** (ver *Adaptaciones*)
 - [ ] F8 Archivo: **adaptada**, no se mueve nada de `app/`; solo se escribe `equivalencias.md`
@@ -213,6 +213,13 @@ Veredicto contra el código al commit `415e787`. Ningún documento trae secretos
 - El README de Financiera dice Next.js 14; el código usa 15.5.
 - La base no hace cumplir ninguna regla contable (una sola restricción `CHECK` en todo el proyecto): todo depende del código de la API.
 - `pnpm lint`: 21 avisos, 0 errores.
+
+### Identificadores ya usados en las notas (F6 los crea con este número)
+
+- **A-01** comprobantes asentados: ¿se editan y borran, o solo se anulan? (citada en `comprobantes`).
+- **P-01** numeración: `VoucherSequence` se reinicia cada año y `JournalEntry` es único por empresa, tipo y número sin año; el primer comprobante de cada tipo en 2027 chocaría con el de 2026 (7 lugares del código). `[sin verificar]` corriendo.
+- **P-02** auditoría fuera de la transacción; si falla, solo se escribe en consola (`lib/audit.ts:46`).
+- **P-03** ninguna prueba cubre editar o borrar un asentado ni el cambio de año.
 
 ## Preguntas
 
