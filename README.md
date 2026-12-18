@@ -1,6 +1,6 @@
 # DCCP — índice de la documentación
 
-**Última revisión completa: pendiente.** La migración está en curso (estado en `Archivo/Migracion/inventario.md`) y se contrasta con `contadordccp-ctrl/dccp_WebApp` al commit `415e787`. Cada nota lleva `actualizado`, `revisado` y `verificado` en su frontmatter.
+**Última revisión completa: 2026-12-18** (verificación de la migración; detalle en `Archivo/Migracion/inventario.md`). Se contrasta con `contadordccp-ctrl/dccp_WebApp` al commit `415e787`. Cada nota lleva `actualizado`, `revisado` y `verificado` en su frontmatter.
 
 Las reglas para agentes están en [AGENTS](AGENTS.md); cómo se mantiene esta documentación, en [documentacion](03_Reglas/documentacion.md).
 
@@ -26,6 +26,10 @@ Toda nota termina en *Ver también*. Para ver quién enlaza una nota, busca su n
 
 | Nota | Qué tiene |
 |---|---|
+| [que_es_dccp](01_Contexto/que_es_dccp.md) | Los productos (Financiera, Comunicaciones, Identity), quién los usa, cómo se venden y en qué etapa están |
+| [equipo](01_Contexto/equipo.md) | Juan, Sergio y Alejandro: qué hizo cada uno en el código y quién decide qué |
+| [restricciones](01_Contexto/restricciones.md) | Las 7 reglas contables con su estado real en el código, la normativa colombiana que toca la plataforma y las condiciones de Juan |
+| [glosario](01_Contexto/glosario.md) | Término contable en español → nombre en el código → nota |
 
 ## 02 Arquitectura — cómo está hecho y dónde está cada cosa
 
@@ -44,12 +48,19 @@ Toda nota termina en *Ver también*. Para ver quién enlaza una nota, busca su n
 
 | Nota | Qué tiene |
 |---|---|
+| [invariantes](03_Reglas/invariantes.md) | La forma de toda ruta: autenticación, empresa, permisos, Zod, errores, transacciones, dinero, auditoría, tiempo real, borrado |
+| [aislamiento](03_Reglas/aislamiento.md) | Cómo se separan los datos por empresa y por producto, qué hace el superadministrador y los límites |
+| [convenciones](03_Reglas/convenciones.md) | Idioma, nombres, forma de un módulo, TypeScript y linters, commits y lo que no se toca sin preguntar |
+| [git](03_Reglas/git.md) | `app/`: cuenta `esteban-2002`, cero rastro de IA, ramas y PR, hooks, `lab/`. Esta documentación: directo a `main` |
+| [trabajo_con_ia](03_Reglas/trabajo_con_ia.md) | Construir solo lo pedido, qué preguntar antes de decidir, reglas propias del proyecto, cómo pedirle algo a un agente |
+| [lista_de_salida](03_Reglas/lista_de_salida.md) | Lo que se comprueba antes de dar algo por terminado, con los comandos reales |
 | [documentacion](03_Reglas/documentacion.md) | Cómo está organizada y cómo se escribe esta documentación, el campo `verificado`, la carpeta escondida y Obsidian |
 
 ## 04 Diseño — sistema visual
 
 | Nota | Qué tiene |
 |---|---|
+| [sistema_visual](04_Diseno/sistema_visual.md) | Colores, tipografía, clases propias, marco de la app (barra lateral, ventanas), componentes, tema claro y oscuro |
 
 ## 05 Módulos — reglas de negocio de cada uno
 
@@ -84,11 +95,16 @@ Toda nota termina en *Ver también*. Para ver quién enlaza una nota, busca su n
 
 | Nota | Qué tiene |
 |---|---|
+| [abiertas](06_Decisiones/abiertas.md) | A-01 a A-10: preguntas sin cerrar, qué hacer mientras tanto y a quién preguntar. Un agente no las resuelve |
+| [tomadas](06_Decisiones/tomadas.md) | D-01 a D-08: qué se decidió, cuándo, quién y dónde quedó |
 
 ## 08 Estado — cómo va
 
 | Nota | Qué tiene |
 |---|---|
+| [estado_actual](08_Estado/estado_actual.md) | Corte, lo urgente (P-01), pruebas y una línea por módulo con lo que frena |
+| [pendientes](08_Estado/pendientes.md) | P-01 a P-40: errores, huecos en las pruebas, lo que falta construir, deuda técnica |
+| [bitacora](08_Estado/bitacora.md) | Un hecho por fila: los hitos de `app/` y la migración de esta documentación |
 
 ## 09 Protocolos — tareas que se repiten
 
@@ -105,4 +121,4 @@ Toda nota termina en *Ver también*. Para ver quién enlaza una nota, busca su n
 | Carpeta | Qué hay |
 |---|---|
 | `Aprendizaje/` | Notas de estudio de Alejandro, con su propio índice. Solo con el protocolo de aprendizaje |
-| `Archivo/` | El inventario y el esqueleto de la migración. No se edita |
+| `Archivo/` | El inventario, el esqueleto y el plan de la migración. No se edita |

@@ -45,9 +45,9 @@ Express (`server.js`, 2187 líneas) con una interfaz propia en `Comunicaciones/p
 
 ## Lo que falta o no está claro
 
-- Las subidas usan `multer` sin límite de tamaño (`server.js:62`); el único límite sería el del proxy `[sin verificar]`.
-- Unas 900 líneas del sistema viejo siguen en `server.js` sin ejecutarse (llaman a `readDB()`, que ya no existe). Ver [pendientes](../08_Estado/pendientes.md).
-- Sin pruebas automáticas.
+- **P-12:** Las subidas usan `multer` sin límite de tamaño (`server.js:62`); el único límite sería el del proxy `[sin verificar]`.
+- **P-21:** Unas 900 líneas del sistema viejo siguen en `server.js` sin ejecutarse (llaman a `readDB()`, que ya no existe). Ver [pendientes](../08_Estado/pendientes.md).
+- **P-23:** Sin pruebas automáticas.
 
 ## Ver también
 

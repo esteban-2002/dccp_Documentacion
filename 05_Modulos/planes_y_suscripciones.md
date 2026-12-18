@@ -47,8 +47,8 @@ Pruebas: `tests/plan-permissions.test.ts` (42, con **3 que fallan** por estar de
 ## Lo que falta o no está claro
 
 - A-05: ¿existe comercialmente el plan Básico? A-06: el PDF comercial de los paquetes no está en el repositorio.
-- Los permisos `concepts.read` y `concepts.write` están en las plantillas pero ninguna ruta los revisa ([conceptos_y_retenciones](conceptos_y_retenciones.md)).
-- No hay pasarela de pago: comprar licencias o cambiar de plan no cobra nada `[sin verificar]`.
+- **P-15:** Los permisos `concepts.read` y `concepts.write` están en las plantillas pero ninguna ruta los revisa ([conceptos_y_retenciones](conceptos_y_retenciones.md)).
+- **P-28:** No hay pasarela de pago: comprar licencias o cambiar de plan no cobra nada `[sin verificar]`.
 
 ## Ver también
 

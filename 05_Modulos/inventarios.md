@@ -44,7 +44,7 @@ Para saber cuántas unidades hay de cada producto en cada bodega y cuánto valen
 ## Lo que falta o no está claro
 
 - Regla 8: `[sin verificar]` si el costo de ventas se contabiliza en algún lugar cuando se vende un producto.
-- Los cálculos usan números de JavaScript redondeados a centavos (`roundMoney`).
+- **P-30:** Los cálculos usan números de JavaScript redondeados a centavos (`roundMoney`).
 - El roadmap viejo mencionaba PEPS (primero en entrar, primero en salir); solo existe el promedio ponderado.
 
 ## Ver también

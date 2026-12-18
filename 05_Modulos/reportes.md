@@ -51,7 +51,7 @@ Todas piden `reports.read`.
 ## Lo que falta o no está claro
 
 - El flujo de efectivo es simplificado (regla 6) `[sin verificar]` si basta para lo que exige la norma.
-- Totales con números de JavaScript (nota de arriba).
+- **P-30:** Totales con números de JavaScript (nota de arriba).
 
 ## Ver también
 

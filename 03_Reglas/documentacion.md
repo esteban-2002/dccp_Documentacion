@@ -2,8 +2,8 @@
 resumen: "Cómo está organizada esta documentación y cómo se escribe: carpetas, formato de las notas, enlaces, marcas, identificadores, aprendizaje escondido y Obsidian."
 tipo: regla
 origen: "plan_documentacion_inteligente.md §5-6, adaptado con Alejandro (2026-12-17)"
-actualizado: 2026-12-17
-revisado: 2026-12-17
+actualizado: 2026-12-18
+revisado: 2026-12-18
 verificado: false
 ---
 
@@ -39,9 +39,9 @@ Los números son fijos. Una carpeta que no aplica no se crea y el hueco queda.
 | `05_Modulos/` | Una nota por módulo de negocio | Ver *Qué es un módulo* |
 | `06_Decisiones/` | `abiertas` (A-NN) y `tomadas` (D-NN) | Un agente no resuelve las abiertas |
 | `08_Estado/` | `estado_actual`, `pendientes` (P-NN), `bitacora` | |
-| `09_Protocolos/` | Tareas que se repiten, cada una con su comando, y `Plantillas/` | |
+| `09_Protocolos/` | Tareas que se repiten, cada una con su comando, y `Plantillas/` | Falta un cuarto protocolo que Alejandro dirá (A-08) |
 | `Aprendizaje/` | Notas de estudio de Alejandro | **Escondida**, ver abajo |
-| `Archivo/` | Historia: el inventario y el esqueleto de la migración | No se edita |
+| `Archivo/` | Historia: el inventario, el esqueleto y el plan de la migración | No se edita |
 
 No existen todavía `07_Planes/`, `Guias/` ni `08_Estado/trabajo.md`. Se crean si aparecen planes largos, tutoriales para personas o un tablero de tareas (Notion o Trello).
 

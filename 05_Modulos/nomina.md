@@ -57,7 +57,7 @@ Pruebas: `tests/operations.calculations.test.ts` (cálculo de ítem y liquidaci�
 ## Lo que falta o no está claro
 
 - **A-04:** ¿cuál de las dos nóminas es la vigente? Ver [abiertas](../06_Decisiones/abiertas.md).
-- El módulo nuevo no contabiliza ni calcula los aportes de ley (reglas 5 y 7). Ver [pendientes](../08_Estado/pendientes.md).
+- **P-10:** El módulo nuevo no contabiliza ni calcula los aportes de ley (reglas 5 y 7). Ver [pendientes](../08_Estado/pendientes.md).
 - Nómina electrónica DIAN sin implementar.
 
 ## Ver también

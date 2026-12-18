@@ -40,8 +40,8 @@ Para preparar lo que la empresa le declara y le paga a la DIAN: el IVA de cada p
 ## Lo que falta o no está claro
 
 - El resumen sale de las facturas y la exógena de los comprobantes: dos fuentes distintas.
-- No hay presentación electrónica de declaraciones ni formatos oficiales de exógena.
-- No tiene pruebas automáticas.
+- **P-29:** No hay presentación electrónica de declaraciones ni formatos oficiales de exógena.
+- **P-23:** No tiene pruebas automáticas.
 
 ## Ver también
 

@@ -53,10 +53,10 @@ Para registrar lo que la empresa vende y compra y lo que cobra y paga, y que cad
 
 ## Lo que falta o no está claro
 
-- La advertencia sobre anular facturas.
-- `/third-parties/:id/statement` no pide ningún permiso: lo puede ver cualquier miembro de la empresa (`routes.ts:429`).
-- Dos carteras por edades con fuentes distintas (regla 8).
-- Sin transmisión real a la DIAN todavía.
+- **P-07:** La advertencia sobre anular facturas.
+- **P-08:** `/third-parties/:id/statement` no pide ningún permiso: lo puede ver cualquier miembro de la empresa (`routes.ts:429`).
+- **P-14:** Dos carteras por edades con fuentes distintas (regla 8).
+- **P-24:** Sin transmisión real a la DIAN todavía.
 
 ## Ver también
 

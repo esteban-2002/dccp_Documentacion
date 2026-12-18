@@ -41,7 +41,7 @@ No hay ruta para borrar un tercero.
 
 ## Lo que falta o no está claro
 
-- La regla 3 (DV enviado sin comprobar). Ver [pendientes](../08_Estado/pendientes.md).
+- **P-05:** La regla 3 (DV enviado sin comprobar). Ver [pendientes](../08_Estado/pendientes.md).
 
 ## Ver también
 

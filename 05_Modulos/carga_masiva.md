@@ -40,8 +40,8 @@ Para pasar muchos comprobantes de una vez, por ejemplo al migrar una empresa des
 
 ## Lo que falta o no está claro
 
-- Por la regla 7, alguien con solo `assets.write` podría cargar comprobantes contables sin tener `journal_entries.write`. `[sin verificar]` corriendo. Ver [pendientes](../08_Estado/pendientes.md).
-- No tiene pruebas automáticas.
+- **P-09:** Por la regla 7, alguien con solo `assets.write` podría cargar comprobantes contables sin tener `journal_entries.write`. `[sin verificar]` corriendo. Ver [pendientes](../08_Estado/pendientes.md).
+- **P-23:** No tiene pruebas automáticas.
 
 ## Ver también
 

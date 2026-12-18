@@ -4,8 +4,8 @@ tipo: modulo
 modulo: periods
 codigo: ["app/Nuevos_Proyectos/Financiera/apps/api/src/modules/periods/periods.routes.ts", "app/Nuevos_Proyectos/Financiera/apps/api/src/lib/periods.ts", "app/Nuevos_Proyectos/Financiera/apps/web/src/app/periods/"]
 origen: "código de app/ al commit 415e787; Financiera/docs/accounting-rules.md §4 como pista"
-actualizado: 2026-12-17
-revisado: 2026-12-17
+actualizado: 2026-12-18
+revisado: 2026-12-18
 verificado: false
 ---
 
@@ -26,7 +26,7 @@ La contabilidad se lleva por meses. Cerrar un mes congela lo registrado: ya no s
 5. **Reabrir solo pueden los roles `OWNER` o `ADMIN`**, comprobando el rol dentro de la ruta, no un permiso — `routes.ts:156-166`. Queda en auditoría como `REOPEN_PERIOD`. Prueba `test:824`.
 
 > [!WARNING]
-> Las empresas nuevas crean a su administrador con el rol `CLIENT_ADMIN` (`modules/auth/global-auth.routes.ts:307`, `modules/internal/internal.routes.ts:102`), que la regla 5 no incluye. Si es así, un administrador de cliente no puede reabrir un periodo; solo el superadministrador, que entra como `OWNER` (`middlewares/tenant.middleware.ts:90`). Ver A-09 en [abiertas](../06_Decisiones/abiertas.md). `[sin verificar]` corriendo.
+> Las empresas nuevas crean a su administrador con el rol `CLIENT_ADMIN` (`modules/auth/global-auth.routes.ts:307`, `modules/internal/internal.routes.ts:102`), que la regla 5 no incluye. Por eso un administrador de cliente no puede reabrir un periodo: comprobado en local el 2026-12-18, responde 403. Solo lo reabre el superadministrador, que entra como `OWNER` (`middlewares/tenant.middleware.ts:90`). Ver A-09 en [abiertas](../06_Decisiones/abiertas.md).
 
 ## Cómo está construido
 
@@ -42,7 +42,7 @@ La contabilidad se lleva por meses. Cerrar un mes congela lo registrado: ya no s
 ## Lo que falta o no está claro
 
 - A-09: quién puede reabrir con los roles actuales.
-- No hay cierre anual (traslado de resultados) en este módulo. Existe el tipo de comprobante `CIERRE`, que los reportes separan junto con `APERTURA` (`reports.routes.ts:572`), pero no se encontró ningún proceso que lo genere: se haría a mano `[sin verificar]`.
+- **P-25:** No hay cierre anual (traslado de resultados) en este módulo. Existe el tipo de comprobante `CIERRE`, que los reportes separan junto con `APERTURA` (`reports.routes.ts:572`), pero no se encontró ningún proceso que lo genere: se haría a mano `[sin verificar]`.
 
 ## Ver también
 

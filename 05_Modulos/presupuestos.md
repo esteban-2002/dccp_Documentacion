@@ -36,8 +36,8 @@ Para planear cuánto se espera gastar o recibir en cada cuenta y área de la emp
 
 ## Lo que falta o no está claro
 
-- No hay rutas para editar ni borrar un presupuesto o un centro de costo.
-- No tiene pruebas automáticas.
+- **P-27:** No hay rutas para editar ni borrar un presupuesto o un centro de costo.
+- **P-23:** No tiene pruebas automáticas.
 
 ## Ver también
 

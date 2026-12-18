@@ -20,7 +20,7 @@ verificado: false
 | **Landing** | Sitio público de DCCP y formulario de contacto | `dccp-web` | 3000 | `dccp_comunicaciones`, esquema `landing` |
 | **Webhook** | Recibe el aviso de GitHub y despliega | `dccp-webhook-deploy` | 9001 | — |
 
-Identity y Financiera son **el mismo código** (`app/Nuevos_Proyectos/Financiera/apps/api/`): `buildApp({ identityOnly: true })` monta solo las rutas de identidad y no abre la base contable (`src/app.ts:130-139`, `src/identity-server.ts`).
+Identity y Financiera son **el mismo código** (`app/Nuevos_Proyectos/Financiera/apps/api/`): `buildApp({ identityOnly: true })` monta solo las rutas de identidad y no abre la base contable (`src/app.ts:131-141`, `src/identity-server.ts`).
 
 ## Cómo se conectan
 

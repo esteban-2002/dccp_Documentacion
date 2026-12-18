@@ -52,8 +52,8 @@ Pruebas: `test:903` a `test:1065` y `test:1905` (concepto con cuentas ilimitadas
 
 ## Lo que falta o no está claro
 
-- Valores tributarios de 2026 fijos en el código (arriba).
-- Permisos `concepts.*` sin uso (regla 8): ver [planes_y_suscripciones](planes_y_suscripciones.md).
+- **P-06:** Valores tributarios de 2026 fijos en el código (arriba).
+- **P-15:** Permisos `concepts.*` sin uso (regla 8): ver [planes_y_suscripciones](planes_y_suscripciones.md).
 
 ## Ver también
 

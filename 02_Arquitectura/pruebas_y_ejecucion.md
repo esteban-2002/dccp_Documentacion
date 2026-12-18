@@ -1,10 +1,10 @@
 ---
-resumen: "Comandos para arrancar, probar y revisar cada proyecto de app/, qué cubren las pruebas y el resultado real de la última corrida en este PC (51 de 54 pruebas sin base pasan; las de contabilidad, sin ejecutar)."
+resumen: "Comandos para arrancar, probar y revisar cada proyecto de app/, qué cubren las pruebas y el resultado real de la última corrida en este PC (51 de 54 pruebas sin base pasan; las de contabilidad están rotas: 2 de 69 pasan)."
 tipo: arquitectura
 origen: "scripts de los package.json de app/ al commit 415e787; ejecución en el PC de Alejandro el 2026-12-17"
-corte: "2026-12-17 · app 415e787 · Windows 10, Node 24.15, pnpm 9.15.4"
-actualizado: 2026-12-17
-revisado: 2026-12-17
+corte: "2026-12-18 · app 415e787 · Windows 10, Node 24.15, pnpm 9.15.4, PostgreSQL 18.4"
+actualizado: 2026-12-18
+revisado: 2026-12-18
 verificado: false
 ---
 
@@ -40,7 +40,7 @@ Solo Financiera tiene pruebas: 6 archivos Vitest en `Financiera/apps/api/tests/`
 > [!CAUTION]
 > `accounting.test.ts` **borra datos** al terminar: elimina de la base a la que apunte `DATABASE_URL` todas las empresas (con sus cuentas, comprobantes y terceros) salvo dos NIT fijos, y usa `SET session_replication_role`, que exige un rol administrador. Solo se corre contra una base local desechable, nunca contra una con datos reales. Ver [pendientes](../08_Estado/pendientes.md).
 
-## Última corrida (2026-12-17, este PC)
+## Última corrida (2026-12-17 y 2026-12-18, este PC)
 
 | Paso | Resultado |
 |---|---|
@@ -52,8 +52,9 @@ Solo Financiera tiene pruebas: 6 archivos Vitest en `Financiera/apps/api/tests/`
 | `pnpm lint` | OK: 0 errores, 21 avisos (dependencias de hooks de React, `<img>` sin optimizar) |
 | `pnpm build` | Falla con el shell por defecto de Windows; **OK con Git Bash** (49 s, 31 rutas compiladas contando la de «no encontrado») |
 | Pruebas sin base (5 archivos) | **51 de 54 pasan, 3 fallan**, todas en `plan-permissions.test.ts`: esperan un permiso menos porque son anteriores a que Corporate entrara a todos los planes (2026-10-30). Las pruebas están desactualizadas; el código no parece roto |
-| Pruebas con base (`accounting.test.ts`) | **Sin ejecutar:** faltan las bases locales (ver [entorno_local](entorno_local.md)). `[sin verificar]` que pasen: `buildApp()` sin `identityOnly` ya no monta `/api/v1/auth`, que la prueba usa |
-| La app corriendo | Sin ejecutar |
+| Bases locales (2026-12-18) | `create-postgres-dbs.sh`: OK, tres bases y cinco roles. `npm run db:migrate:all`: las 50 migraciones (1 + 5 + 10 + 34) aplicadas; el script termina con error en su último paso, el build de la API, por P-32. Semilla de Identity: OK |
+| Pruebas con base (`accounting.test.ts`, 2026-12-18) | **2 pasan, 42 fallan, 25 se omiten de 69.** Registro y login van a `/api/v1/auth`, que `buildApp()` de Financiera ya no monta (404), y lo demás depende de esa sesión. La limpieza final falla por permisos y no borra nada (P-22) |
+| La app corriendo (2026-12-18) | Identity (4001) y Financiera API (4000) arrancan con `tsx` y responden `/health`. Con ellas se comprobaron P-01, A-09 y P-40 ([pendientes](../08_Estado/pendientes.md)). La web y Comunicaciones, sin arrancar |
 
 > [!NOTE]
 > `next build` y `next dev` reescriben `Financiera/apps/web/next-env.d.ts`, que está versionado. Después de correrlos: `git -C app checkout -- Nuevos_Proyectos/Financiera/apps/web/next-env.d.ts`.

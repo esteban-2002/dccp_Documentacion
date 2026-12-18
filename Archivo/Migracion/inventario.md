@@ -2,14 +2,14 @@
 resumen: "Inventario de la migración de la documentación: punto de partida, ficha, código, documentos existentes y su destino."
 tipo: estado
 origen: "plan_documentacion_inteligente.md (C:/Users/Alejandro/Documents/00 Obsidian Alpha/05 CONOCIMIENTO/Sistema_Documentacion/), ejecutado desde 2026-12-17"
-actualizado: 2026-12-17
+actualizado: 2026-12-18
 revisado: 2026-12-17
 ---
 
 # Inventario de la migración
 
 > [!NOTE]
-> Si un chat se corta, el siguiente agente lee *Estado de la ejecución* y retoma en la primera fase sin marcar. El plan vive fuera de este repositorio, en la ruta de `origen`; al terminar (F10) se copia a esta carpeta.
+> Si un chat se corta, el siguiente agente lee *Estado de la ejecución* y retoma en la primera fase sin marcar. El plan vive en la bóveda de Alejandro, en la ruta de `origen`; su copia al terminar está en esta carpeta: `plan_documentacion_inteligente.md`.
 
 ## Estado de la ejecución
 
@@ -19,10 +19,11 @@ revisado: 2026-12-17
 - [x] F3 Routers (2026-12-17): `AGENTS.md`, `CLAUDE.md`, índice, `documentacion`, tres protocolos y sus comandos, plantillas, `Aprendizaje/` (README, ruta, plantillas), `.gitignore`, `.gitattributes`, `.obsidian/app.json`. Fuera del repo: `dccp/CLAUDE.md` y el enlace `dccp/.claude/commands`. Falta confirmar que los comandos aparecen en el menú `/` de Claude Code
 - [x] F4 Arquitectura (2026-12-17): las 8 notas de `02_Arquitectura/`. Falta correr `accounting.test.ts` y la app, que esperan las bases locales (las crea Alejandro con la contraseña de `postgres`; ver `entorno_local.md`)
 - [x] F5 Módulos (2026-12-17; estilo aprobado por Alejandro en la Parada 3): [x] comprobantes · plan_de_cuentas · terceros · conceptos_y_retenciones · periodos · reportes · tesoreria · carga_masiva · facturacion_y_cartera · bancos · inventarios · activos_fijos · presupuestos · impuestos · nomina · empresas_y_usuarios · planes_y_suscripciones · herramientas_dian · descargador_facturas · corporate
-- [ ] F6 Contexto, reglas, decisiones y estado
+- [x] F6 Contexto, reglas, decisiones y estado (2026-12-17): `01_Contexto` (4), `03_Reglas` (6 nuevas), `04_Diseno/sistema_visual`, `06_Decisiones` (2), `08_Estado` (3). Numeró A-10 y P-17 a P-39, y puso el `P-NN` en las notas de módulo. Aprobada por Alejandro el 2026-12-18
 - F7 README de código: **no aplica** (ver *Adaptaciones*)
-- [ ] F8 Archivo: **adaptada**, no se mueve nada de `app/`; solo se escribe `equivalencias.md`
-- [ ] F9 Verificación · - [ ] F10 Entrega
+- [x] F8 Archivo (2026-12-18): **adaptada**, no se mueve nada de `app/`; se escribió `equivalencias.md` (19 documentos, guías de Alejandro, nombres viejos, contradicciones e identificadores). Los pasos 4 y 5 del plan (corregir enlaces a rutas viejas y proponer un README raíz) no aplican: nada se movió y el README es de Juan (P-39)
+- [x] F9 Verificación (2026-12-18): ver *Verificación* abajo
+- [x] F10 Entrega (2026-12-18): plan copiado a esta carpeta, fila en la bitácora y resumen entregado en el chat. **Migración terminada**
 
 ## Adaptaciones al plan
 
@@ -185,17 +186,17 @@ Veredicto contra el código al commit `415e787`. Ningún documento trae secretos
 
 | # | El documento dice | El código dice | Dónde | Propuesta | Quedó |
 |---|---|---|---|---|---|
-| 1 | Un comprobante asentado (`POSTED`) es inmutable: no se edita ni se elimina; si hay error, se anula (`accounting-rules.md` §3). La propuesta de permisos describe `journal_entries.edit` como «editar comprobantes en borrador» | `PUT /journal-entries/:id` solo rechaza los anulados, y `DELETE` borra comprobantes en cualquier estado si el periodo está abierto. Las pruebas solo editan y borran borradores: nada prueba qué pasa con uno asentado | `journal-entries.routes.ts:593` y `:815-850`; `tests/accounting.test.ts:582-680` | No se sabe: es una regla de negocio. Va a `abiertas` | |
-| 2 | Después del corte, ninguna base de dominio guarda contraseñas (`PROPUESTA-...` §8) | `financiera.users` conserva `passwordHash` y la API lo usa en 7 archivos | `prisma/financiera/schema.prisma:347` | No se sabe. Va a `abiertas` | |
-| 3 | El webhook actualiza la app con cada push a `main` | `deploy.sh` instala dependencias de la raíz y de Comunicaciones y reinicia todo, pero no compila Financiera ni aplica migraciones; PM2 corre `financiera-api` desde `dist/` | `DCCPWebHookGit/deploy.sh:62-100`, `ecosystem.config.cjs` | Falta en el código o es así a propósito (el README raíz pide `build-production.sh`). Va a `abiertas` | |
-| 4 | Nómina vive en `/api/v1/payroll` (`payroll-architecture.md`) | También hay empleados, periodos y liquidaciones de nómina en `/api/v1/operations` | `operations.routes.ts`, `payroll.routes.ts` | No se sabe cuál es la vigente. Va a `abiertas` | |
-| 5 | Credenciales demo `admin@contacloud.co` (README de Financiera) frente a «no existen credenciales demo» (`SETUP-POSTGRES-OCI.md`) | La semilla crea ese usuario solo en la base `financiera`; el login vive en `dccp_identity` | `prisma/seed.ts:12` | `[sin verificar]` hasta correr el proyecto en F4 | |
-| 6 | Cinco roles (`architecture.md`, `roadmap.md`) | El `enum Role` tiene ocho: suma `GLOBAL_ADMIN`, `CLIENT_ADMIN`, `CLIENT_USER` | `prisma/financiera/schema.prisma:14` | Documento viejo | |
-| 7 | `POST /companies` crea empresas (`api.md`) | No existe; las empresas nacen en el registro o desde Superadmin | `companies.routes.ts` | Documento viejo | |
-| 8 | Base `dccp_db` con `dccp_user`, y `db:init` crea la tabla (`INSTALACION_LINUX_OCI.md`) | Tres bases con roles por servicio; `init-db.js` solo verifica | `scripts/create-postgres-dbs.sh`, `scripts/init-db.js` | Documento viejo | |
-| 9 | Cuatro apps en PM2 (`DEPLOY_LINUX.md`) | Siete | `ecosystem.config.cjs` | Documento viejo | |
-| 10 | Fases 2 a 6 pendientes (`roadmap.md`) | Implementadas en buena parte | `operations.routes.ts`, `payroll/` | Documento viejo | |
-| 11 | Chat con datos de demostración y calendario «próximo sprint» (`REVISION_...` §9) | Chat persistente en tablas `Corporate*`; el calendario se integró el 2026-12-03 (`8adf424`) | `Comunicaciones/prisma/schema.prisma` | Documento viejo | |
+| 1 | Un comprobante asentado (`POSTED`) es inmutable: no se edita ni se elimina; si hay error, se anula (`accounting-rules.md` §3). La propuesta de permisos describe `journal_entries.edit` como «editar comprobantes en borrador» | `PUT /journal-entries/:id` solo rechaza los anulados, y `DELETE` borra comprobantes en cualquier estado si el periodo está abierto. Las pruebas solo editan y borran borradores: nada prueba qué pasa con uno asentado | `journal-entries.routes.ts:593` y `:815-850`; `tests/accounting.test.ts:582-680` | No se sabe: es una regla de negocio. Va a `abiertas` | A-01 |
+| 2 | Después del corte, ninguna base de dominio guarda contraseñas (`PROPUESTA-...` §8) | `financiera.users` conserva `passwordHash` y la API lo usa en 7 archivos | `prisma/financiera/schema.prisma:347` | No se sabe. Va a `abiertas` | A-02 |
+| 3 | El webhook actualiza la app con cada push a `main` | `deploy.sh` instala dependencias de la raíz y de Comunicaciones y reinicia todo, pero no compila Financiera ni aplica migraciones; PM2 corre `financiera-api` desde `dist/` | `DCCPWebHookGit/deploy.sh:62-100`, `ecosystem.config.cjs` | Falta en el código o es así a propósito (el README raíz pide `build-production.sh`). Va a `abiertas` | A-03 |
+| 4 | Nómina vive en `/api/v1/payroll` (`payroll-architecture.md`) | También hay empleados, periodos y liquidaciones de nómina en `/api/v1/operations` | `operations.routes.ts`, `payroll.routes.ts` | No se sabe cuál es la vigente. Va a `abiertas` | A-04 |
+| 5 | Credenciales demo `admin@contacloud.co` (README de Financiera) frente a «no existen credenciales demo» (`SETUP-POSTGRES-OCI.md`) | La semilla crea ese usuario solo en la base `financiera`; el login vive en `dccp_identity` | `prisma/seed.ts:12` | `[sin verificar]` hasta correr el proyecto en F4 | `[sin verificar]` en `pendientes`, *Lo que espera correr la app* |
+| 6 | Cinco roles (`architecture.md`, `roadmap.md`) | El `enum Role` tiene ocho: suma `GLOBAL_ADMIN`, `CLIENT_ADMIN`, `CLIENT_USER` | `prisma/financiera/schema.prisma:14` | Documento viejo | Las notas dicen lo que hace el código; el documento queda en `equivalencias` (F8) |
+| 7 | `POST /companies` crea empresas (`api.md`) | No existe; las empresas nacen en el registro o desde Superadmin | `companies.routes.ts` | Documento viejo | Las notas dicen lo que hace el código; el documento queda en `equivalencias` (F8) |
+| 8 | Base `dccp_db` con `dccp_user`, y `db:init` crea la tabla (`INSTALACION_LINUX_OCI.md`) | Tres bases con roles por servicio; `init-db.js` solo verifica | `scripts/create-postgres-dbs.sh`, `scripts/init-db.js` | Documento viejo | Las notas dicen lo que hace el código; el documento queda en `equivalencias` (F8) |
+| 9 | Cuatro apps en PM2 (`DEPLOY_LINUX.md`) | Siete | `ecosystem.config.cjs` | Documento viejo | Las notas dicen lo que hace el código; el documento queda en `equivalencias` (F8) |
+| 10 | Fases 2 a 6 pendientes (`roadmap.md`) | Implementadas en buena parte | `operations.routes.ts`, `payroll/` | Documento viejo | Las notas dicen lo que hace el código; el documento queda en `equivalencias` (F8) |
+| 11 | Chat con datos de demostración y calendario «próximo sprint» (`REVISION_...` §9) | Chat persistente en tablas `Corporate*`; el calendario se integró el 2026-12-03 (`8adf424`) | `Comunicaciones/prisma/schema.prisma` | Documento viejo | Las notas dicen lo que hace el código; el documento queda en `equivalencias` (F8) |
 
 ### Errores vistos en el código (van a `pendientes`, no se arreglan)
 
@@ -237,6 +238,63 @@ Encontrados en F5 (las notas los describen sin número; F6 los numera así):
 - **P-14** dos carteras por edades con fuentes distintas (`tesoreria`, `facturacion_y_cartera`).
 - **P-15** permisos `concepts.*` en el catálogo sin uso en ninguna ruta (`conceptos_y_retenciones`, `planes_y_suscripciones`).
 - **P-16** `/companies/:id/members` y `/subscription` de Financiera solo los usan las pruebas (`empresas_y_usuarios`; ligado a A-02).
+
+Creados en F6 (2026-12-17): **A-10** estilo de commits y nombres de rama. **P-17** a **P-39**: los hallazgos de F1 y F4 de este inventario, lo que las notas de módulo decían sin número y tres nuevos de F6: P-17 (Financiera no verifica emisor ni audiencia del JWT), P-18 (falta la prueba de pedir por id un registro de otra empresa) y P-20 (las herramientas DIAN guardan la primera empresa del usuario). La lista completa vive en `08_Estado/pendientes.md`.
+
+## Verificación (F9, 2026-12-18)
+
+### Antes: correr lo que faltaba
+
+Alejandro dio la contraseña del administrador de PostgreSQL para este paso (no se guardó en ningún archivo). Se crearon las tres bases y sus roles, se aplicaron las 50 migraciones y se sembró el superadministrador de prueba. Resultados:
+
+- `accounting.test.ts`: 2 pasan, 42 fallan, 25 se omiten de 69 (P-22).
+- Con las APIs de Identity y Financiera corriendo en `127.0.0.1`: **P-01 comprobada** (un comprobante de 2027 de un tipo usado en 2026 responde 409 en cada intento; un tipo nuevo entra), **A-09 comprobada** (`CLIENT_ADMIN` recibe 403 al reabrir) y un hallazgo nuevo, **P-40** (el superadministrador no puede crear comprobantes porque no existe en `financiera.users`).
+- `app/` quedó sin cambios.
+
+### Comprobaciones automáticas
+
+| Comprobación | Resultado |
+|---|---|
+| Frontmatter completo, *Ver también*, menos de 250 líneas | 49 notas, 0 problemas |
+| Toda nota en el índice | Sí |
+| Enlaces relativos rotos | 0 |
+| Secretos | Ninguno. La contraseña de PostgreSQL no aparece. Correos: el administrador de prueba local (`@dccp.test`) y, solo en este inventario, el usuario demo de la semilla, sin su contraseña |
+| Marcas `[sin verificar]` | 34 reales en 22 notas (más 7 que solo explican cómo usarlas, en `AGENTS`, `documentacion`, la plantilla de módulo y `pendientes`) |
+| `verificado` | `false` en todas: Alejandro no ha comprobado ninguna |
+
+### Muestreo: 10 afirmaciones en 10 notas
+
+| Nota | Afirmación | Resultado |
+|---|---|---|
+| `datos` | 73 campos `Decimal(18,2)` y ningún `Float` | Correcta |
+| `stack` | Fastify 5, Next.js 15.5, React 18.3, Prisma 5.22 | Correcta |
+| `vision_general` | `buildApp({ identityOnly: true })` monta solo las rutas de identidad (`app.ts:130-139`) | Correcta; las líneas eran 131-141, corregidas |
+| `mapa_codigo` | 27 endpoints en `/payroll` | Correcta |
+| `terceros` | El DV se calcula en `routes.ts:89` y `:214` | Correcta |
+| `plan_de_cuentas` | El PUC trae 3.141 cuentas | Correcta |
+| `empresas_y_usuarios` | La invitación vence a las 72 horas (`members.ts:236`) | Correcta |
+| `herramientas_dian` | `multer` sin límite de tamaño (`server.js:62`) | Correcta |
+| `reportes` | Los totales se redondean con `money` (`routes.ts:21`) | Correcta |
+| `despliegue` | El webhook hace `reset --hard` y `clean -fd` sin tocar `uploads/`, y reinicia seis apps | Correcta |
+
+10 de 10. Ninguna nota necesitó revisión completa.
+
+### Prueba de recorrido
+
+Lecturas desde `AGENTS.md` hasta el archivo de código correcto, para cada tarea común de la ficha (punto 15):
+
+| Tarea | Ejemplo | Camino | Lecturas |
+|---|---|---|---|
+| 1. Pantalla de Financiera | Agregar un campo a la factura de venta | `AGENTS` → `README` → `facturacion_y_cartera` → `SalesInvoiceForm.tsx` | 3 |
+| | Cambiar la barra lateral | `AGENTS` → `README` → `sistema_visual` → `components/layout/Sidebar.tsx` | 3 |
+| 2. API con migración | Agregar un campo a los terceros | `AGENTS` → `README` → `datos` → `terceros` → `third-parties.routes.ts` y `schema.prisma` | 4 |
+| 3. Permisos por plan | Dar a un plan un permiso nuevo | `AGENTS` → `README` → `planes_y_suscripciones` → `packages/shared/src/constants/` | 3 |
+| 4. Comunicaciones | Cambiar la causación XML, el chat o el calendario | `AGENTS` → `README` → `herramientas_dian` o `corporate` → `server.js`, `corporate-chat.js` o `public/corporate/calendar/` | 3 |
+| 5. Extensión de Chrome | Cambiar la carpeta de descarga | `AGENTS` → `README` → `descargador_facturas` → `DescargadorFacturas/` | 3 |
+| 6. Despliegue | Que el webhook compile Financiera | `AGENTS` → `README` → `despliegue` → `DCCPWebHookGit/deploy.sh` | 3 |
+| | Subir la versión de Node | Antes: `despliegue` → `entorno_local` → `stack` (5). **Corregido:** fila nueva en el router hacia `stack` y `despliegue` ahora cita `.nvmrc` | 3 |
+
+Las notas que el router agrega después (por ejemplo `sistema_visual` y `convenciones` para una pantalla) sirven para hacer la tarea, no para encontrar el archivo.
 
 ## Preguntas
 

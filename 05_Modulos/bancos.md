@@ -40,7 +40,7 @@ Para comprobar que lo que dice el banco coincide con lo que dice la contabilidad
 
 ## Lo que falta o no está claro
 
-- No tiene pruebas automáticas.
+- **P-23:** No tiene pruebas automáticas.
 - La importación recibe las filas ya leídas (`rows`); qué formatos de archivo acepta lo resuelve la pantalla `[sin verificar]` (el roadmap viejo hablaba de MT940, CSV y Excel).
 
 ## Ver también

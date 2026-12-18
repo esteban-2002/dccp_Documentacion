@@ -2,8 +2,8 @@
 resumen: "Cómo llega el código a producción: servidor Ubuntu en OCI, PM2, Cloudflared, el webhook automático (que no compila Financiera) y el build manual seguro con respaldo y migraciones."
 tipo: arquitectura
 origen: "código de app/ al commit 415e787 (ecosystem.config.cjs, DCCPWebHookGit/, scripts/); app/docs/SETUP-POSTGRES-OCI.md, INSTALACION_LINUX_OCI.md, DCCPWebHookGit/README.md y Comunicaciones/DEPLOY_LINUX.md como apoyo"
-actualizado: 2026-12-17
-revisado: 2026-12-17
+actualizado: 2026-12-18
+revisado: 2026-12-18
 verificado: false
 ---
 
@@ -16,6 +16,7 @@ verificado: false
 
 - Ubuntu en Oracle Cloud (OCI). La app vive en `/home/dccp/Documents/DCCP` (`app/INSTALACION_LINUX_OCI.md`).
 - **PM2** corre las 7 apps de `app/ecosystem.config.cjs`. En producción Financiera API e Identity corren compiladas (`dist/server.js`, `dist/identity-server.js`) y la web con `next start`. En desarrollo PM2 vigila cambios (`watch`).
+- **Node 20** (D-06): `app/.nvmrc` dice `20` y PM2 arranca cada app con el Node que lo ejecuta (`interpreter: process.execPath`, `app/ecosystem.config.cjs:101`). Cambiar de versión es cambiar el Node del servidor, el `.nvmrc` y los `engines` de los `package.json` ([stack](stack.md)).
 - **Un solo `.env`**, en la raíz de `app/`, para todos los proyectos. `ecosystem.config.cjs` lo carga con `dotenv` y se detiene si falta un puerto. Está ignorado por Git.
 - **PostgreSQL** local del servidor con tres bases y un rol por servicio: `dccp_identity_app`, `dccp_financiera_app` y `dccp_comunicaciones_app` para correr, `dccp_migrator` solo para migrar y `dccp_owner` sin login como dueño. Se crean con `app/scripts/create-postgres-dbs.sh`.
 - **Cloudflared** publica los subdominios sin abrir puertos. PostgreSQL y las API internas quedan en `127.0.0.1`.

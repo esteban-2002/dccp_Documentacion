@@ -47,8 +47,8 @@ Para que cada empresa cliente tenga sus usuarios, cada uno con su rol, sus permi
 
 ## Lo que falta o no está claro
 
-- `companies.ts` repite miembros y suscripción sobre la copia de Financiera (`/companies/:id/members`, `/subscription…`), que **solo usan las pruebas**; la web usa las de Identity. Tiene que ver con A-02 (`passwordHash` en `financiera.users`). Ver [abiertas](../06_Decisiones/abiertas.md).
-- Las pruebas de login y registro usan `/api/v1/auth` sobre la app de Financiera, que ya no monta esas rutas ([pruebas_y_ejecucion](../02_Arquitectura/pruebas_y_ejecucion.md)).
+- **P-16:** `companies.ts` repite miembros y suscripción sobre la copia de Financiera (`/companies/:id/members`, `/subscription…`), que **solo usan las pruebas**; la web usa las de Identity. Tiene que ver con A-02 (`passwordHash` en `financiera.users`). Ver [abiertas](../06_Decisiones/abiertas.md).
+- **P-22:** Las pruebas de login y registro usan `/api/v1/auth` sobre la app de Financiera, que ya no monta esas rutas ([pruebas_y_ejecucion](../02_Arquitectura/pruebas_y_ejecucion.md)).
 
 ## Ver también
 

@@ -39,10 +39,10 @@ El contador necesita descargar cientos de facturas electrónicas del portal de l
 
 ## Lo que falta o no está claro
 
-- LICENSE_API guarda tokens y permisos usados **en memoria**: si se reinicia, los usuarios deben autorizar de nuevo, y no admite más de un proceso `[sin verificar]` si importa.
-- `CONTAWEB_INTERNAL_URL`, que LICENSE_API exige, no está en `app/.env.example`.
-- El README del host dice versión 1.3.0; el `manifest.json` dice 1.3.1.
-- Sin pruebas automáticas.
+- **P-13:** LICENSE_API guarda tokens y permisos usados **en memoria**: si se reinicia, los usuarios deben autorizar de nuevo, y no admite más de un proceso `[sin verificar]` si importa.
+- **P-35:** `CONTAWEB_INTERNAL_URL`, que LICENSE_API exige, no está en `app/.env.example`.
+- **P-39:** El README del host dice versión 1.3.0; el `manifest.json` dice 1.3.1.
+- **P-23:** Sin pruebas automáticas.
 
 ## Ver también
 

@@ -44,7 +44,7 @@ Pruebas: `test:243` (VIEWER lee pero no crea), `test:278`, `test:301`, `test:320
 
 ## Lo que falta o no está claro
 
-- Editar permite cambiar el código o volver de agrupación una cuenta que ya tiene movimientos: `PATCH` no revisa si los tiene (`routes.ts:194-300`). `[sin verificar]` si es a propósito. Ver [pendientes](../08_Estado/pendientes.md).
+- **P-04:** Editar permite cambiar el código o volver de agrupación una cuenta que ya tiene movimientos: `PATCH` no revisa si los tiene (`routes.ts:194-300`). `[sin verificar]` si es a propósito. Ver [pendientes](../08_Estado/pendientes.md).
 
 ## Ver también
 

@@ -47,9 +47,9 @@ Todas piden el módulo `corporate`.
 
 ## Lo que falta o no está claro
 
-- El calendario (advertencia de arriba).
-- Los adjuntos viven en el disco del servidor: hay que respaldarlos aparte de la base ([despliegue](../02_Arquitectura/despliegue.md)).
-- Sin pruebas automáticas.
+- **P-11:** El calendario (advertencia de arriba).
+- **P-38:** Los adjuntos viven en el disco del servidor: hay que respaldarlos aparte de la base ([despliegue](../02_Arquitectura/despliegue.md)).
+- **P-23:** Sin pruebas automáticas.
 
 ## Ver también
 

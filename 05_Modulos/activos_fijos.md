@@ -45,8 +45,8 @@ Un computador, un vehículo o un edificio no se gastan el día que se compran: p
 
 ## Lo que falta o no está claro
 
-- La depreciación no corre sola cada mes: alguien debe ejecutarla.
-- Los cálculos usan números de JavaScript redondeados a centavos.
+- **P-26:** La depreciación no corre sola cada mes: alguien debe ejecutarla.
+- **P-30:** Los cálculos usan números de JavaScript redondeados a centavos.
 
 ## Ver también
 

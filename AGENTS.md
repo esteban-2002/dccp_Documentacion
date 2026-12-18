@@ -35,6 +35,7 @@ Plataforma contable SaaS para Colombia (Financiera, Comunicaciones e Identity), 
 | Trabajar en Comunicaciones (herramientas DIAN, chat, calendario) | `05_Modulos/<módulo>.md` → `02_Arquitectura/integraciones.md` |
 | Cambiar la extensión de Chrome | `05_Modulos/descargador_facturas.md` → `02_Arquitectura/integraciones.md` |
 | Desplegar, PM2, variables de entorno, versión de Node | `02_Arquitectura/despliegue.md` → `02_Arquitectura/entorno_local.md` |
+| Actualizar una dependencia o cambiar la versión de algo (Node, Next.js, Prisma) | `02_Arquitectura/stack.md` → `02_Arquitectura/despliegue.md` |
 | Correr el proyecto o las pruebas | `09_Protocolos/pruebas.md` (`/probar`) → `02_Arquitectura/pruebas_y_ejecucion.md` |
 | Algo que toque una regla contable o tributaria | `01_Contexto/restricciones.md` → `05_Modulos/<módulo>.md` → `01_Contexto/glosario.md` |
 | Entender un término | `01_Contexto/glosario.md` |
@@ -67,7 +68,7 @@ El detalle está en `03_Reglas/documentacion.md`.
 ## Lo que no se lee salvo que te lo pidan
 
 - `Aprendizaje/`: notas de estudio de Alejandro. Solo con el protocolo de aprendizaje (`/aprender` o «activa el protocolo de aprendizaje»).
-- `Archivo/`: el inventario y el esqueleto de la migración. Es histórico.
+- `Archivo/`: el inventario, el esqueleto y el plan de la migración. Es histórico.
 - Secretos de `app/`: `.env`, `.env.*` (salvo `.env.example`), `*.pem`, `*.key`, `.backups/`, `Nuevos_Proyectos/Comunicaciones/Historico/`. No se abren ni se copian.
 
 ## Comandos

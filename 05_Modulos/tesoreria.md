@@ -39,8 +39,8 @@ Para saber quién le debe a la empresa, a quién le debe ella y cuándo vence ca
 
 ## Lo que falta o no está claro
 
-- Hay otra cartera por edades en `/operations/receivables/aging` y `/payables/aging`, calculada desde las **facturas** y no desde los comprobantes. Dos fuentes para lo mismo pueden no coincidir. `[sin verificar]` cuál usa cada pantalla para qué. Ver [pendientes](../08_Estado/pendientes.md).
-- Las dos rutas de exportación por reporte parecen duplicadas.
+- **P-14:** Hay otra cartera por edades en `/operations/receivables/aging` y `/payables/aging`, calculada desde las **facturas** y no desde los comprobantes. Dos fuentes para lo mismo pueden no coincidir. `[sin verificar]` cuál usa cada pantalla para qué. Ver [pendientes](../08_Estado/pendientes.md).
+- **P-37:** Las dos rutas de exportación por reporte parecen duplicadas.
 
 ## Ver también
 

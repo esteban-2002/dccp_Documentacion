@@ -4,8 +4,8 @@ tipo: modulo
 modulo: journal-entries
 codigo: ["app/Nuevos_Proyectos/Financiera/apps/api/src/modules/journal-entries/journal-entries.routes.ts", "app/Nuevos_Proyectos/Financiera/packages/shared/src/schemas/index.ts", "app/Nuevos_Proyectos/Financiera/apps/web/src/app/journal-entries/", "app/Nuevos_Proyectos/Financiera/apps/web/src/components/journal-entries/"]
 origen: "código de app/ al commit 415e787; Financiera/docs/accounting-rules.md y docs/GESTION_PERMISOS_PLANES_SUPERADMIN.md como pistas"
-actualizado: 2026-12-17
-revisado: 2026-12-17
+actualizado: 2026-12-18
+revisado: 2026-12-18
 verificado: false
 ---
 
@@ -70,7 +70,7 @@ Un comprobante (o asiento) es el documento que registra una operación contable:
 ## Lo que falta o no está claro
 
 - **A-01:** ¿se puede editar o borrar un comprobante asentado, o solo anular? Ver [abiertas](../06_Decisiones/abiertas.md).
-- **P-01, posible falla al cambiar de año:** el consecutivo se reinicia en 1 cada año (`VoucherSequence` por empresa, tipo **y año**), pero la base no deja repetir un número por empresa y tipo **sin importar el año** (`@@unique([companyId, type, number])` en `JournalEntry`). Así, el primer comprobante de un tipo en 2027 tomaría el número 1, que ya usó 2026, y la base lo rechazaría con un error 409. Pasa igual en las otras seis partes del código que numeran comprobantes (`masivos.routes.ts:361,414`, `operations.routes.ts:202,245,260,302,311`). Sale de leer el código y el esquema; `[sin verificar]` corriendo. Ver [pendientes](../08_Estado/pendientes.md).
+- **P-01, falla al cambiar de año (comprobada el 2026-12-18):** el consecutivo se reinicia en 1 cada año (`VoucherSequence` por empresa, tipo **y año**), pero la base no deja repetir un número por empresa y tipo **sin importar el año** (`@@unique([companyId, type, number])` en `JournalEntry`). Así, el primer comprobante de un tipo en 2027 tomaría el número 1, que ya usó 2026, y la base lo rechazaría con un error 409. Pasa igual en las otras seis partes del código que numeran comprobantes (`masivos.routes.ts:361,414`, `operations.routes.ts:202,245,260,302,311`). Comprobado con la app corriendo en local (2026-12-18): un `NOTA_CONTABLE` de 2026 entra, y uno de 2027 responde 409 en cada intento, porque al fallar la transacción el consecutivo vuelve a quedar en cero; un tipo que no se usó en 2026 sí entra en 2027. Las otras seis partes no se probaron corriendo. Ver [pendientes](../08_Estado/pendientes.md).
 - **P-02:** la auditoría no es garantizada (regla 12).
 - **P-03:** ninguna prueba cubre editar o borrar un asentado, ni el cambio de año.
 
